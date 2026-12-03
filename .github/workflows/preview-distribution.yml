@@ -3,6 +3,9 @@ name: Android Firebase Distribution
 on:
   push:
     branches: [preview, main]
+  pull_request:
+    branches: [preview]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
   workflow_dispatch:
 
 permissions:
@@ -15,6 +18,8 @@ concurrency:
 
 jobs:
   build-and-distribute:
+    # Fork PRs do not receive the signing and Firebase secrets.
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-24.04
     timeout-minutes: 40
     env:
@@ -115,14 +120,21 @@ jobs:
         env:
           SERVICE_ACCOUNT_JSON: ${{ secrets.FIREBASE_SERVICE_ACCOUNT }}
           FIREBASE_APP_ID: ${{ secrets.FIREBASE_ANDROID_APP_ID }}
-          COMMIT_SUBJECT: ${{ github.event.head_commit.message }}
+          COMMIT_SUBJECT: ${{ github.event.pull_request.title || github.event.head_commit.message || 'Manual build' }}
+          SOURCE_REF: ${{ github.head_ref || github.ref_name }}
+          SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         shell: bash
         run: |
           test -n "$SERVICE_ACCOUNT_JSON" || { echo '::error::FIREBASE_SERVICE_ACCOUNT is empty'; exit 1; }
           test -n "$FIREBASE_APP_ID" || { echo '::error::FIREBASE_ANDROID_APP_ID is empty'; exit 1; }
           printf '%s' "$SERVICE_ACCOUNT_JSON" > "$RUNNER_TEMP/firebase-service-account.json"
           export GOOGLE_APPLICATION_CREDENTIALS="$RUNNER_TEMP/firebase-service-account.json"
-          notes="${GITHUB_REF_NAME} • ${GITHUB_SHA::7} • ${COMMIT_SUBJECT%%$'\n'*}"
+          label="$SOURCE_REF"
+          if [ -n "$PR_NUMBER" ]; then
+            label="PR #$PR_NUMBER to preview ($SOURCE_REF)"
+          fi
+          notes="$label • ${SOURCE_SHA::7} • ${COMMIT_SUBJECT%%$'\n'*}"
           firebase appdistribution:distribute "$APK_PATH" \
             --app "$FIREBASE_APP_ID" \
             --groups "$FIREBASE_TESTER_GROUP" \
