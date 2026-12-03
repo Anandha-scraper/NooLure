@@ -26,4 +26,5 @@ class AppRoutes {
   static const String profile = '/profile';
   static const String editProfile = '/profile/edit';
   static const String about = '/profile/about';
+  static const String themePicker = '/profile/theme';
 }

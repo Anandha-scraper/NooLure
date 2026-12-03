@@ -45,7 +45,7 @@ class InlineConfirmCard extends StatelessWidget {
   final IconData actionIcon;
 
   /// Base semantic color the right half's fill/ink are derived from via
-  /// [AppColors.softFill]/[AppColors.softInk] — [AppColors.accent2] for
+  /// [AppColors.softFill]/[AppColors.softInk] — the theme's secondary color for
   /// positive actions (done/archive/restore), the theme's error color for
   /// destructive ones.
   final Color actionColor;

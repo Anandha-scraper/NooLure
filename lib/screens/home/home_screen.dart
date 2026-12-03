@@ -275,7 +275,7 @@ class _HomeTaskRowState extends State<_HomeTaskRow> {
       child: _confirming
           ? InlineConfirmCard(
               actionIcon: LucideIcons.check,
-              actionColor: AppColors.accent2,
+              actionColor: Theme.of(context).colorScheme.secondary,
               actionLabel: confirmLabel,
               height: 56,
               onConfirm: () {
@@ -289,12 +289,12 @@ class _HomeTaskRowState extends State<_HomeTaskRow> {
               background: swipeBackground(
                 alignment: Alignment.centerLeft,
                 color: AppColors.softFill(
-                  AppColors.accent2,
+                  Theme.of(context).colorScheme.secondary,
                   theme.brightness,
                 ),
                 icon: LucideIcons.check,
                 iconColor: AppColors.softInk(
-                  AppColors.accent2,
+                  Theme.of(context).colorScheme.secondary,
                   theme.brightness,
                 ),
               ),

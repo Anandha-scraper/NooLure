@@ -30,7 +30,7 @@ class SplashScreen extends StatelessWidget {
                   end: Alignment.bottomRight,
                   colors: [
                     AppColors.softFill(primary, brightness),
-                    AppColors.softFill(AppColors.accent2, brightness),
+                    AppColors.softFill(Theme.of(context).colorScheme.secondary, brightness),
                   ],
                 ),
                 boxShadow: AppColors.shadowMd(brightness),

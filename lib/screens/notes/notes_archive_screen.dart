@@ -103,7 +103,7 @@ class _ArchiveRowState extends State<_ArchiveRow> {
                   ? LucideIcons.archiveRestore
                   : LucideIcons.trash2,
               actionColor: _pending == _PendingAction.restore
-                  ? AppColors.accent2
+                  ? Theme.of(context).colorScheme.secondary
                   : theme.colorScheme.error,
               actionLabel: _pending == _PendingAction.restore
                   ? 'Restore "${note.title}"'
@@ -124,9 +124,9 @@ class _ArchiveRowState extends State<_ArchiveRow> {
         direction: DismissDirection.horizontal,
         background: swipeBackground(
           alignment: Alignment.centerLeft,
-          color: AppColors.softFill(AppColors.accent2, theme.brightness),
+          color: AppColors.softFill(Theme.of(context).colorScheme.secondary, theme.brightness),
           icon: LucideIcons.archiveRestore,
-          iconColor: AppColors.softInk(AppColors.accent2, theme.brightness),
+          iconColor: AppColors.softInk(Theme.of(context).colorScheme.secondary, theme.brightness),
         ),
         secondaryBackground: swipeBackground(
           alignment: Alignment.centerRight,

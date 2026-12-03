@@ -33,9 +33,9 @@ class _NotesScreenState extends State<NotesScreen> {
     final grid = provider.filteredGridNotes(_selectedTag);
     final archiveBg = swipeBackground(
       alignment: Alignment.centerLeft,
-      color: AppColors.softFill(AppColors.accent2, theme.brightness),
+      color: AppColors.softFill(Theme.of(context).colorScheme.secondary, theme.brightness),
       icon: LucideIcons.archive,
-      iconColor: AppColors.softInk(AppColors.accent2, theme.brightness),
+      iconColor: AppColors.softInk(Theme.of(context).colorScheme.secondary, theme.brightness),
     );
     final trashBg = swipeBackground(
       alignment: Alignment.centerRight,
@@ -251,7 +251,7 @@ class _NoteRowState extends State<_NoteRow> {
             ? LucideIcons.archive
             : LucideIcons.trash2,
         actionColor: _pending == _NotePendingAction.archive
-            ? AppColors.accent2
+            ? Theme.of(context).colorScheme.secondary
             : theme.colorScheme.error,
         actionLabel: _pending == _NotePendingAction.archive
             ? 'Archive "${widget.noteTitle}"'

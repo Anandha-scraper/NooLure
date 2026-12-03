@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 
-/// Design tokens for the "Cabin" palette (an override of the Organic design
-/// system). Ramp steps 100-900 are perceptual tint/shade scales generated in
-/// OKLCH by the source design tool; here they're approximated with sRGB
-/// values sampled from that scale, since Dart has no built-in OKLCH mixer.
+/// Shared color helpers and the original Cabin tokens. New UI colors should
+/// use Theme.of(context) so all five selected palettes remain coordinated.
 class AppColors {
   AppColors._();
 
@@ -67,8 +65,7 @@ class AppColors {
   // Elevation shadows — soft, near-black tinted, tuned to the warm ground.
   static List<BoxShadow> shadowSm(Brightness brightness) => [
     BoxShadow(
-      color: (brightness == Brightness.dark ? Colors.black : neutral900)
-          .withValues(alpha: 0.14),
+      color: Colors.black.withValues(alpha: 0.14),
       offset: const Offset(0, 1),
       blurRadius: 2,
     ),
@@ -76,8 +73,7 @@ class AppColors {
 
   static List<BoxShadow> shadowMd(Brightness brightness) => [
     BoxShadow(
-      color: (brightness == Brightness.dark ? Colors.black : neutral900)
-          .withValues(alpha: 0.16),
+      color: Colors.black.withValues(alpha: 0.16),
       offset: const Offset(0, 3),
       blurRadius: 10,
     ),
@@ -85,8 +81,7 @@ class AppColors {
 
   static List<BoxShadow> shadowLg(Brightness brightness) => [
     BoxShadow(
-      color: (brightness == Brightness.dark ? Colors.black : neutral900)
-          .withValues(alpha: 0.22),
+      color: Colors.black.withValues(alpha: 0.22),
       offset: const Offset(0, 12),
       blurRadius: 32,
     ),
@@ -116,5 +111,5 @@ class AppColors {
   /// Accent-tinted ink that stays legible directly on the page background —
   /// for icons, "See all" links, and kickers.
   static Color accentInk(Color color, Brightness brightness) =>
-      brightness == Brightness.dark ? shade(color, 0.70) : shade(color, 0.40);
+      brightness == Brightness.dark ? shade(color, 0.70) : shade(color, 0.34);
 }

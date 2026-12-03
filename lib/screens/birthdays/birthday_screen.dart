@@ -35,7 +35,7 @@ class BirthdayScreen extends StatelessWidget {
     // The header keeps its gradient identity in both themes by deriving from
     // the live accent rather than pinning to the light-mode 300 swatches.
     final headerStart = AppColors.softFill(primary, brightness);
-    final headerEnd = AppColors.softFill(AppColors.accent2, brightness);
+    final headerEnd = AppColors.softFill(Theme.of(context).colorScheme.secondary, brightness);
     final headerInk = AppColors.softInk(primary, brightness);
     final accentInk = AppColors.accentInk(primary, brightness);
 
@@ -73,7 +73,7 @@ class BirthdayScreen extends StatelessWidget {
                         initials: birthday.initials,
                         size: 104,
                         gradientStart: primary,
-                        gradientEnd: AppColors.accent2,
+                        gradientEnd: Theme.of(context).colorScheme.secondary,
                         textColor: theme.colorScheme.onPrimary,
                       ),
                       const SizedBox(height: 12),

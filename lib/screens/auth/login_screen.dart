@@ -34,7 +34,7 @@ class LoginScreen extends StatelessWidget {
               left: -50,
               child: _decorativeCircle(
                 140,
-                AppColors.softFill(AppColors.accent2, brightness),
+                AppColors.softFill(Theme.of(context).colorScheme.secondary, brightness),
               ),
             ),
             // Scrollable: the logo + tagline + button stack overflows a short
@@ -64,7 +64,7 @@ class LoginScreen extends StatelessWidget {
                                     colors: [
                                       AppColors.softFill(primary, brightness),
                                       AppColors.softFill(
-                                        AppColors.accent2,
+                                        Theme.of(context).colorScheme.secondary,
                                         brightness,
                                       ),
                                     ],

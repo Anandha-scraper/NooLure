@@ -16,7 +16,9 @@ import 'screens/home/home_screen.dart';
 import 'screens/splash_screen.dart';
 
 class NooLureApp extends StatelessWidget {
-  const NooLureApp({super.key});
+  const NooLureApp({super.key, required this.themeProvider});
+
+  final ThemeProvider themeProvider;
 
   @override
   Widget build(BuildContext context) {
@@ -26,7 +28,7 @@ class NooLureApp extends StatelessWidget {
         ChangeNotifierProvider(create: (_) => TaskProvider()),
         ChangeNotifierProvider(create: (_) => NoteProvider()),
         ChangeNotifierProvider(create: (_) => BirthdayProvider()),
-        ChangeNotifierProvider(create: (_) => ThemeProvider()),
+        ChangeNotifierProvider.value(value: themeProvider),
         ChangeNotifierProvider(create: (_) => TripProvider()),
         ChangeNotifierProvider(create: (_) => PasswordProvider()),
       ],
@@ -35,14 +37,8 @@ class NooLureApp extends StatelessWidget {
           return MaterialApp(
             title: 'NooLure',
             debugShowCheckedModeBanner: false,
-            theme: AppTheme.light(
-              accentSeed: themeProvider.accentSeed,
-              colors: themeProvider.customColors,
-            ),
-            darkTheme: AppTheme.dark(
-              accentSeed: themeProvider.accentSeed,
-              colors: themeProvider.customColors,
-            ),
+            theme: AppTheme.light(palette: themeProvider.palette),
+            darkTheme: AppTheme.dark(palette: themeProvider.palette),
             themeMode: themeProvider.mode,
             navigatorObservers: [appRouteObserver],
             onGenerateRoute: RouteGenerator.generateRoute,

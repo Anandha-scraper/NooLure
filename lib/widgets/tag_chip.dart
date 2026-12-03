@@ -61,8 +61,8 @@ class TagChip extends StatelessWidget {
         );
       case TagVariant.accent2:
         return (
-          AppColors.softFill(AppColors.accent2, brightness),
-          AppColors.softInk(AppColors.accent2, brightness),
+          AppColors.softFill(theme.colorScheme.secondary, brightness),
+          AppColors.softInk(theme.colorScheme.secondary, brightness),
           null,
         );
       case TagVariant.neutral:
