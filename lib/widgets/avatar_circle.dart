@@ -33,7 +33,7 @@ class AvatarCircle extends StatelessWidget {
 
     final start = gradientStart ?? AppColors.softFill(primary, brightness);
     final end =
-        gradientEnd ?? AppColors.softFill(AppColors.accent2, brightness);
+        gradientEnd ?? AppColors.softFill(Theme.of(context).colorScheme.secondary, brightness);
 
     return Container(
       width: size,

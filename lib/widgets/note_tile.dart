@@ -53,7 +53,7 @@ class NoteTile extends StatelessWidget {
                             theme.brightness,
                           ),
                           AppColors.softFill(
-                            AppColors.accent2,
+                            Theme.of(context).colorScheme.secondary,
                             theme.brightness,
                           ),
                         ],
@@ -89,7 +89,7 @@ class NoteTile extends StatelessWidget {
 
 /// The pinned "sticky note" highlight card with a mini checklist preview.
 ///
-/// Keeps the yellow hue as its identity, but derives the actual fill/ink from
+/// Uses the selected palette's secondary hue, deriving fill and ink from
 /// [AppColors.softFill]/[AppColors.softInk] so it reads as a pale tint in
 /// light mode and a muted deep gold in dark mode instead of one fixed hex
 /// pair that stays glaring regardless of theme.
@@ -110,8 +110,9 @@ class PinnedNoteCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final brightness = Theme.of(context).brightness;
-    final fill = AppColors.softFill(AppColors.highlight, brightness);
-    final ink = AppColors.softInk(AppColors.highlight, brightness);
+    final secondary = Theme.of(context).colorScheme.secondary;
+    final fill = AppColors.softFill(secondary, brightness);
+    final ink = AppColors.softInk(secondary, brightness);
 
     return GestureDetector(
       onTap: onTap,

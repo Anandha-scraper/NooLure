@@ -6,8 +6,8 @@
         <item name="android:windowFullscreen">false</item>
         <item name="android:windowDrawsSystemBarBackgrounds">false</item>
         <item name="android:windowLayoutInDisplayCutoutMode">shortEdges</item>
-        <item name="android:windowSplashScreenBackground">#2A2216</item>
-        <item name="android:windowSplashScreenIconBackgroundColor">#2A2216</item>
+        <item name="android:windowSplashScreenBackground">#171A18</item>
+        <item name="android:windowSplashScreenIconBackgroundColor">#171A18</item>
     </style>
     <!-- Theme applied to the Android Window as soon as the process has started.
          This theme determines the color of the Android Window while your

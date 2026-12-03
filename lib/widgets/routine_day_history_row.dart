@@ -34,15 +34,15 @@ class RoutineDayHistoryRow extends StatelessWidget {
     switch (status) {
       case RoutineOccurrenceStatus.completedEarly:
         icon = LucideIcons.checkCircle2;
-        color = Colors.green.shade600;
+        color = AppColors.accentInk(theme.colorScheme.secondary, brightness);
         statusLabel = 'Early completion';
       case RoutineOccurrenceStatus.completedOnTime:
         icon = LucideIcons.checkCircle2;
-        color = Colors.green.shade600;
+        color = AppColors.accentInk(theme.colorScheme.secondary, brightness);
         statusLabel = 'Completed';
       case RoutineOccurrenceStatus.completedLate:
         icon = LucideIcons.checkCircle2;
-        color = AppColors.accentInk(AppColors.highlight, brightness);
+        color = AppColors.accentInk(theme.colorScheme.primary, brightness);
         statusLabel = 'Late';
       case RoutineOccurrenceStatus.missed:
         icon = LucideIcons.xCircle;

@@ -325,7 +325,7 @@ class _TaskRowState extends State<_TaskRow> {
                   ? LucideIcons.check
                   : LucideIcons.trash2,
               actionColor: _pending == _PendingAction.done
-                  ? AppColors.accent2
+                  ? Theme.of(context).colorScheme.secondary
                   : theme.colorScheme.error,
               actionLabel: _pending == _PendingAction.done
                   ? 'Mark "${task.title}" as done'
@@ -359,12 +359,12 @@ class _TaskRowState extends State<_TaskRow> {
               background: swipeBackground(
                 alignment: Alignment.centerLeft,
                 color: AppColors.softFill(
-                  AppColors.accent2,
+                  Theme.of(context).colorScheme.secondary,
                   theme.brightness,
                 ),
                 icon: LucideIcons.check,
                 iconColor: AppColors.softInk(
-                  AppColors.accent2,
+                  Theme.of(context).colorScheme.secondary,
                   theme.brightness,
                 ),
               ),

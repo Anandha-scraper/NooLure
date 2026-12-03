@@ -1,57 +1,40 @@
 import 'package:flutter/material.dart';
 
-import '../constants/app_colors.dart';
+import 'app_palette.dart';
 import 'text_styles.dart';
 
 class AppTheme {
   AppTheme._();
 
-  static ThemeData light({
-    Color accentSeed = AppColors.accent,
-    Map<String, Color> colors = const {},
-  }) => _build(
-    brightness: Brightness.light,
-    accentSeed: accentSeed,
-    colors: colors,
-  );
+  static ThemeData light({required AppPalette palette}) =>
+      _build(brightness: Brightness.light, palette: palette);
 
-  static ThemeData dark({
-    Color accentSeed = AppColors.accent,
-    Map<String, Color> colors = const {},
-  }) => _build(
-    brightness: Brightness.dark,
-    accentSeed: accentSeed,
-    colors: colors,
-  );
+  static ThemeData dark({required AppPalette palette}) =>
+      _build(brightness: Brightness.dark, palette: palette);
 
   static ThemeData _build({
     required Brightness brightness,
-    required Color accentSeed,
-    required Map<String, Color> colors,
+    required AppPalette palette,
   }) {
     final isDark = brightness == Brightness.dark;
-    Color custom(String role, Color fallback) =>
-        colors['${brightness.name}_$role'] ?? fallback;
-    final bg = custom('background', isDark ? AppColors.darkBg : AppColors.bg);
-    final surface = custom(
-      'surface',
-      isDark ? AppColors.darkSurface : AppColors.surface,
-    );
-    final onSurface = custom(
-      'text',
-      isDark ? AppColors.darkText : AppColors.text,
-    );
+    final colors = palette.colors(brightness);
+    final bg = colors.background;
+    final surface = colors.surface;
+    final onSurface = colors.text;
+    final accentSeed = colors.primary;
     final divider = onSurface.withValues(alpha: 0.16);
-    accentSeed = custom('accent', accentSeed);
+    final onAccent = isDark ? bg : Colors.white;
 
     final colorScheme = ColorScheme(
       brightness: brightness,
       primary: accentSeed,
-      onPrimary: bg,
-      secondary: AppColors.accent2,
-      onSecondary: bg,
+      onPrimary: onAccent,
+      secondary: colors.secondary,
+      onSecondary: onAccent,
+      tertiary: colors.secondary,
+      onTertiary: onAccent,
       error: isDark ? const Color(0xFFE79A93) : const Color(0xFFB3423A),
-      onError: isDark ? AppColors.neutral900 : Colors.white,
+      onError: isDark ? bg : Colors.white,
       surface: surface,
       onSurface: onSurface,
     );
@@ -85,9 +68,9 @@ class AppTheme {
       elevatedButtonTheme: ElevatedButtonThemeData(
         style: ElevatedButton.styleFrom(
           backgroundColor: accentSeed,
-          foregroundColor: bg,
+          foregroundColor: onAccent,
           disabledBackgroundColor: accentSeed.withValues(alpha: 0.45),
-          disabledForegroundColor: bg.withValues(alpha: 0.8),
+          disabledForegroundColor: onAccent.withValues(alpha: 0.8),
           textStyle: TextStyles.heading(size: 15),
           shape: const StadiumBorder(),
           padding: const EdgeInsets.symmetric(horizontal: 22, vertical: 14),
@@ -134,7 +117,7 @@ class AppTheme {
       ),
       floatingActionButtonTheme: FloatingActionButtonThemeData(
         backgroundColor: accentSeed,
-        foregroundColor: bg,
+        foregroundColor: onAccent,
         elevation: 4,
         shape: const CircleBorder(),
       ),

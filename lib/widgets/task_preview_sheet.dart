@@ -159,12 +159,12 @@ class _TaskPreviewSheetState extends State<_TaskPreviewSheet> {
                     RoutineOccurrenceStatus.missed ||
                     RoutineOccurrenceStatus.dueLate => theme.colorScheme.error,
                     RoutineOccurrenceStatus.completedLate => AppColors.accentInk(
-                      AppColors.highlight,
+                      theme.colorScheme.primary,
                       theme.brightness,
                     ),
                     RoutineOccurrenceStatus.completedEarly ||
                     RoutineOccurrenceStatus.completedOnTime =>
-                      Colors.green.shade600,
+                      AppColors.accentInk(theme.colorScheme.secondary, theme.brightness),
                     _ => onSurface.withValues(alpha: 0.75),
                   },
                 ),
@@ -195,7 +195,7 @@ class _TaskPreviewSheetState extends State<_TaskPreviewSheet> {
                     ? LucideIcons.archive
                     : LucideIcons.trash2,
                 actionColor: _pending == _TaskPendingAction.archive
-                    ? AppColors.accent2
+                    ? Theme.of(context).colorScheme.secondary
                     : Theme.of(context).colorScheme.error,
                 actionLabel: _pending == _TaskPendingAction.archive
                     ? 'Archive "${task.title}"'

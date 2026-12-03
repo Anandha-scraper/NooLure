@@ -15,6 +15,7 @@ import '../../screens/passwords/add_password_screen.dart';
 import '../../screens/passwords/passwords_screen.dart';
 import '../../screens/profile/edit_profile_screen.dart';
 import '../../screens/profile/profile_screen.dart';
+import '../../screens/profile/theme_picker_screen.dart';
 import '../../screens/tasks/add_task_screen.dart';
 import '../../screens/tasks/edit_task_screen.dart';
 import '../../screens/tasks/task_archive_screen.dart';
@@ -69,22 +70,23 @@ class RouteGenerator {
       case AppRoutes.addTrip:
         return _page(const AddTripScreen());
       case AppRoutes.tripDetail:
-        return _page(
-          TripDetailScreen(tripId: settings.arguments as String),
-        );
+        return _page(TripDetailScreen(tripId: settings.arguments as String));
       case AppRoutes.profile:
         return _page(const ProfileScreen());
       case AppRoutes.editProfile:
         return _page(const EditProfileScreen());
       case AppRoutes.about:
         return _page(const AboutScreen());
+      case AppRoutes.themePicker:
+        return _page(const ThemePickerScreen());
       case AppRoutes.passwords:
         return _page(const PasswordsScreen());
       case AppRoutes.addPassword:
         return _page(const AddPasswordScreen());
       case AppRoutes.editPassword:
         final args =
-            settings.arguments as ({String id, PasswordEntryData data, String tag});
+            settings.arguments
+                as ({String id, PasswordEntryData data, String tag});
         return _page(
           AddPasswordScreen(
             entryId: args.id,
